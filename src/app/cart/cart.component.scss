@@ -240,6 +240,12 @@
   justify-content: space-between;
 }
 
+:host-context(body.dark-theme) .price_details .price_margin span,
+:host-context(body.dark-theme) .price_details .price_margin_payable,
+:host-context(body.dark-theme) .price_details .price_margin_payable span {
+  color: #f3f4f6;
+}
+
 .pay-now-button {
   background: #f06437;
   border: 0;

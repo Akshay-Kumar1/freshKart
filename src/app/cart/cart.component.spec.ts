@@ -72,6 +72,35 @@ describe('CartComponent', () => {
     expect(component.totalPayable).toBe(36);
   });
 
+  it('should keep order summary amounts visible in dark mode', () => {
+    const dataService = TestBed.inject(DataService);
+    const item = Object.assign(new CartModel(), {
+      id: 3,
+      translationKey: 'products.kitkat',
+      price: 20,
+      discountedPrice: 18,
+      discount: 10
+    });
+    dataService.addToCart(item);
+
+    fixture = TestBed.createComponent(CartComponent);
+    component = fixture.componentInstance;
+    document.body.classList.add('dark-theme');
+    fixture.detectChanges();
+
+    const summaryAmounts = fixture.nativeElement.querySelectorAll(
+      '.price_details .price_margin span, .price_details .price_margin_payable span'
+    );
+
+    expect(summaryAmounts.length).toBe(3);
+    summaryAmounts.forEach((amount: HTMLElement) => {
+      expect(getComputedStyle(amount).color).toBe('rgb(243, 244, 246)');
+    });
+
+    document.body.classList.remove('dark-theme');
+    dataService.removeFromCart(item.id);
+  });
+
   it('should show the empty-cart message when no item is selected', () => {
     fixture.detectChanges();
 
