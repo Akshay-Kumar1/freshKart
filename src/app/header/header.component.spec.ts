@@ -36,6 +36,19 @@ describe('HeaderComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should load header icons relative to the application base path', () => {
+    const iconPaths = Array.from(
+      fixture.nativeElement.querySelectorAll('.header .svg_icon'),
+      (icon: HTMLImageElement) => icon.getAttribute('src')
+    );
+
+    expect(iconPaths).toEqual([
+      'assets/_ionicons_svg_md-star.svg',
+      'assets/_ionicons_svg_md-search.svg',
+      'assets/_ionicons_svg_md-cart.svg'
+    ]);
+  });
+
   it('should default to English and offer all supported languages', () => {
     const languageSelect = fixture.nativeElement.querySelector('select') as HTMLSelectElement;
     const languageCodes = Array.from(languageSelect.options).map(option => option.value);
